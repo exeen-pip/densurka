@@ -17,28 +17,36 @@ body{background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-syste
 h1{font-size:20px;margin:0;font-weight:600}
 h2{font-size:16px;margin:18px 0 8px;font-weight:600;color:var(--acc)}
 h3{font-size:14px;margin:12px 0 6px;font-weight:600;color:var(--dim)}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;animation:fadein .2s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 .muted{color:var(--dim)}
 .small{font-size:13px}
 .tiny{font-size:12px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .grow{flex:1}
-button{font:inherit;color:var(--txt);background:var(--bg3);border:1px solid var(--acc2);border-radius:8px;padding:8px 12px;cursor:pointer}
+button{font:inherit;color:var(--txt);background:var(--bg3);border:1px solid var(--acc2);border-radius:8px;padding:8px 12px;cursor:pointer;transition:transform .12s ease,border-color .15s ease,background .15s ease}
 button:hover{border-color:var(--acc)}
+button:active{transform:scale(.96)}
 button.primary{background:var(--acc);border-color:var(--acc);color:#241b14;font-weight:600}
 button.small{padding:4px 8px;font-size:13px;border-radius:6px}
 button.ghost{background:transparent;border-color:var(--line);color:var(--dim)}
-input,select,textarea{font:inherit;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input,select,textarea{font:inherit;color:var(--txt);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;transition:border-color .15s ease}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc2)}
 label{display:block;font-size:13px;color:var(--dim);margin:8px 0 3px}
 .tabs{position:sticky;top:0;background:var(--bg);display:flex;gap:4px;padding:8px 0;border-bottom:1px solid var(--line);z-index:5}
 .tabs button{flex:1;background:transparent;border:none;border-radius:8px;padding:8px 4px;color:var(--dim);font-size:14px;white-space:nowrap}
 .tabs button.on{background:var(--bg2);color:var(--acc);border:1px solid var(--line)}
-.chip{display:inline-block;background:var(--bg3);border:1px solid var(--line);border-radius:20px;padding:2px 9px;font-size:12px;color:var(--dim)}
+.chip{display:inline-block;background:var(--bg3);border:1px solid var(--line);border-radius:20px;padding:2px 9px;font-size:12px;color:var(--dim);transition:border-color .15s ease}
 .chip.tag{color:var(--acc);border-color:var(--acc2)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips button{background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px}
 .chips button.on{color:var(--acc);border-color:var(--acc2);background:var(--bg2)}
+.pickrow{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.pick{display:inline-block;margin:0}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick span{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--dim);cursor:pointer;transition:all .15s ease}
+.pick input:checked+span{color:var(--acc);border-color:var(--acc);background:var(--bg3)}
+.pick span:active{transform:scale(.95)}
 .task{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid var(--line);padding:9px 2px}
 .task:last-child{border-bottom:none}
 .task.planned{border-left:3px solid var(--acc);padding-left:8px}
@@ -46,7 +54,7 @@ label{display:block;font-size:13px;color:var(--dim);margin:8px 0 3px}
 .task .meta{margin-top:2px;display:flex;gap:6px;flex-wrap:wrap}
 .check{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer}
 .check:last-child{border-bottom:none}
-.box{flex:none;width:20px;height:20px;border:1px solid var(--acc2);border-radius:6px;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#241b14}
+.box{flex:none;width:20px;height:20px;border:1px solid var(--acc2);border-radius:6px;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#241b14;transition:background .15s ease,border-color .15s ease}
 .check.on .box{background:var(--acc);border-color:var(--acc)}
 .check.on .lbl{color:var(--dim);text-decoration:line-through}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -54,24 +62,32 @@ label{display:block;font-size:13px;color:var(--dim);margin:8px 0 3px}
 .big{font-size:28px;font-weight:600;color:var(--acc)}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
 .cal .h{font-size:11px;color:var(--dim);text-align:center}
-.cal .c{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dim)}
+.cal .c{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dim);transition:background .3s ease}
 .cal .c.today{border-color:var(--acc)}
 .wk{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0}
 .wk div{flex:1;min-width:110px}
 .bars{display:flex;align-items:flex-end;gap:4px;height:90px;margin:10px 0 4px}
-.bars .b{flex:1;background:var(--acc2);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars .b{flex:1;background:var(--acc2);border-radius:3px 3px 0 0;min-height:2px;position:relative;transition:height .3s ease}
 .bars .b span{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--dim);white-space:nowrap}
 .split{display:flex;gap:10px;flex-wrap:wrap}
 .split>*{flex:1;min-width:130px}
-.flash{color:var(--acc);margin-top:8px;font-size:14px}
+.flash{color:var(--acc);margin-top:8px;font-size:14px;animation:fadein .2s ease}
 hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 .win{border-bottom:1px solid var(--line);padding:8px 2px}
 .win:last-child{border-bottom:none}
 .banner{border:1px solid var(--acc2);background:var(--bg2);border-radius:10px;padding:10px 12px;margin:10px 0;color:var(--acc)}
+.steps{counter-reset:st;margin:6px 0}
+.steps li{list-style:none;counter-increment:st;padding:6px 0 6px 34px;position:relative;color:var(--txt);font-size:14px}
+.steps li:before{content:counter(st);position:absolute;left:0;top:6px;width:24px;height:24px;border:1px solid var(--acc2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--acc)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+details summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:600}
 @media (max-width:480px){
   #app{padding:8px 10px 80px}
   .tabs button{font-size:13px;padding:7px 2px}
   .big{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -79,7 +95,8 @@ hr{border:none;border-top:1px solid var(--line);margin:14px 0}
 <div id="app"></div>
 <script>
 "use strict";
-const TAGS=["в-тряске","за-столом","с-ноутбуком"];
+const LS="densurka.v1";
+const DEF_TAGS=["в-тряске","за-столом","с-ноутбуком"];
 const HINTS={"в-тряске":"Anki: 15 карт","за-столом":"Письменная домашка","с-ноутбуком":"Конспекты дня по свежей памяти"};
 const CHECKS=[
   "Отбой до 22:30",
@@ -89,17 +106,40 @@ const CHECKS=[
   "Вечерняя очередь на завтра заполнена",
   "Окно тела выполнено (пн/ср/пт — веса, вт/чт — зарядка)"
 ];
+const HELP=[
+  "«Сейчас» показывает окно по расписанию и дело под его метку. Кнопка «Готово» закрывает дело одним тапом.",
+  "Дела добавляй во вкладке «Очередь». Метка — где делается дело, можно выбрать несколько. Дедлайн сегодня/завтра поднимает дело наверх очереди.",
+  "Вечером во вкладке «День»: отметь законы чек-листа, оцени день и запиши 3 задачи на завтра — они будут ждать сверху очереди.",
+  "Входа и пароля нет: имя профиля — просто подпись. Данные лежат только в этом браузере. Кнопка «Экспорт» в настройках сохраняет резервную копию файлом."
+];
 const DOW=["вс","пн","вт","ср","чт","пт","сб"];
 const DOW_FULL=["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
 
 let ui={tab:"now",filter:"all",flash:"",editWin:null};
 let state=load();
 
+function migrate(s){
+  if(!s||typeof s!=="object"||!s.profiles)return {current:null,profiles:{}};
+  for(const n of Object.keys(s.profiles)){
+    const p=s.profiles[n];
+    if(!Array.isArray(p.tags)||!p.tags.length)p.tags=DEF_TAGS.slice();
+    DEF_TAGS.forEach(t=>{if(!p.tags.includes(t))p.tags.push(t);});
+    (p.schedule||[]).forEach(w=>{if(!Array.isArray(w.tags))w.tags=w.tag?[w.tag]:[];});
+    (p.tasks||[]).forEach(t=>{if(!Array.isArray(t.tags))t.tags=t.tag?[t.tag]:[];});
+  }
+  return s;
+}
 function load(){
-  try{const s=JSON.parse(localStorage.getItem("densurka.v1"));if(s&&s.profiles)return s;}catch(e){}
+  try{
+    const raw=localStorage.getItem(LS);
+    if(raw)return migrate(JSON.parse(raw));
+  }catch(e){}
   return {current:null,profiles:{}};
 }
-function save(){localStorage.setItem("densurka.v1",JSON.stringify(state));}
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify(state));}
+  catch(e){try{sessionStorage.setItem(LS,JSON.stringify(state));}catch(e2){}}
+}
 function P(){return state.profiles[state.current];}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function pad(n){return String(n).padStart(2,"0");}
@@ -111,6 +151,12 @@ function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return d;}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function checkedCount(d){let n=0;for(let i=0;i<6;i++)if(d.check&&d.check[i])n++;return n;}
 function isOkDay(d){return d.rating==="ok"||(!d.rating&&checkedCount(d)>=5);}
+function allTags(){
+  const p=P();
+  const defs=DEF_TAGS.filter(t=>p.tags.includes(t));
+  const custom=p.tags.filter(t=>!DEF_TAGS.includes(t)).sort((a,b)=>a.localeCompare(b,"ru"));
+  return defs.concat(custom);
+}
 
 function dayRec(key){
   const p=P();
@@ -124,13 +170,13 @@ function dayRec(key){
 }
 
 function newProfile(name){
-  return {name:name,schedule:[],tasks:[],days:{},reviews:{},onboarded:false,created:todayKey()};
+  return {name:name,schedule:[],tasks:[],days:{},reviews:{},tags:DEF_TAGS.slice(),onboarded:false,helpSeen:false,created:todayKey()};
 }
 
 function windowsFor(date){
   const p=P();const dow=date.getDay();
   const ws=(p.schedule||[]).filter(w=>w.days&&w.days.includes(dow))
-    .map(w=>({id:w.id,name:w.name,tag:w.tag||null,start:w.start,end:w.end||"",s:toMin(w.start)}))
+    .map(w=>({id:w.id,name:w.name,tags:w.tags||[],start:w.start,end:w.end||"",s:toMin(w.start)}))
     .sort((a,b)=>a.s-b.s);
   ws.forEach((w,i)=>{w.e=w.end?toMin(w.end):(ws[i+1]?ws[i+1].s:w.s+1);});
   return ws;
@@ -143,9 +189,9 @@ function nextWindowInfo(){
   const now=new Date();const m=now.getHours()*60+now.getMinutes();
   const ws=windowsFor(now);
   const nx=ws.find(w=>w.s>m);
-  if(nx)return {w:{name:nx.name,tag:nx.tag,at:fmtMin(nx.s)},tomorrow:false,min:nx.s-m,at:fmtMin(nx.s)};
+  if(nx)return {w:{name:nx.name,tags:nx.tags,at:fmtMin(nx.s)},tomorrow:false,min:nx.s-m,at:fmtMin(nx.s)};
   const tm=windowsFor(addDays(1))[0];
-  if(tm)return {w:{name:tm.name,tag:tm.tag,at:fmtMin(tm.s)},tomorrow:true,min:null,at:fmtMin(tm.s)};
+  if(tm)return {w:{name:tm.name,tags:tm.tags,at:fmtMin(tm.s)},tomorrow:true,min:null,at:fmtMin(tm.s)};
   return null;
 }
 
@@ -160,10 +206,19 @@ function prio(t){
 function activeTasks(){
   return (P().tasks||[]).filter(t=>!t.done).sort((a,b)=>prio(a)-prio(b)||(b.added||0)-(a.added||0));
 }
-function topTaskFor(tag){
+function overlap(a,b){
+  if(!a||!b)return false;
+  return a.some(t=>b.includes(t));
+}
+function topTaskFor(wtags){
   const list=activeTasks();
-  if(tag)return list.find(t=>t.tag===tag)||null;
+  if(wtags&&wtags.length)return list.find(t=>overlap(t.tags,wtags))||null;
   return list[0]||null;
+}
+function hintFor(wtags){
+  if(!wtags||!wtags.length)return null;
+  const d=DEF_TAGS.find(t=>wtags.includes(t));
+  return d?HINTS[d]:null;
 }
 function streak(){
   const p=P();const keys=Object.keys(p.days||{}).sort();
@@ -205,34 +260,41 @@ function fmtDate(k){const a=k.split("-");return a[2]+"."+a[1];}
 function fmtTime(d){return pad(d.getHours())+":"+pad(d.getMinutes());}
 
 const EXAMPLE=[
-  {start:"05:45",end:"06:00",name:"Подъём",tag:null},
-  {start:"06:10",end:"07:20",name:"Дорога и развозка",tag:"в-тряске"},
-  {start:"07:20",end:"08:00",name:"Ранний приход",tag:"за-столом"},
-  {start:"15:10",end:"16:30",name:"После школы",tag:"за-столом"},
-  {start:"16:45",end:"17:45",name:"Развозка PM",tag:"в-тряске"},
-  {start:"17:45",end:"18:30",name:"Лювак-сессия",tag:"за-столом"},
-  {start:"19:00",end:"19:30",name:"Ужин",tag:null},
-  {start:"19:30",end:"20:00",name:"Тело",tag:null},
-  {start:"20:00",end:"21:30",name:"Вечерний блок",tag:"с-ноутбуком"},
-  {start:"21:30",end:"21:50",name:"Закрытие дня",tag:null},
-  {start:"21:50",end:"22:20",name:"Чтение",tag:null},
-  {start:"22:20",end:"",name:"Отбой",tag:null}
+  {start:"05:45",end:"06:00",name:"Подъём",tags:[]},
+  {start:"06:10",end:"07:20",name:"Дорога и развозка",tags:["в-тряске"]},
+  {start:"07:20",end:"08:00",name:"Ранний приход",tags:["за-столом"]},
+  {start:"15:10",end:"16:30",name:"После школы",tags:["за-столом"]},
+  {start:"16:45",end:"17:45",name:"Развозка PM",tags:["в-тряске"]},
+  {start:"17:45",end:"18:30",name:"Лювак-сессия",tags:["за-столом"]},
+  {start:"19:00",end:"19:30",name:"Ужин",tags:[]},
+  {start:"19:30",end:"20:00",name:"Тело",tags:[]},
+  {start:"20:00",end:"21:30",name:"Вечерний блок",tags:["с-ноутбуком"]},
+  {start:"21:30",end:"21:50",name:"Закрытие дня",tags:[]},
+  {start:"21:50",end:"22:20",name:"Чтение",tags:[]},
+  {start:"22:20",end:"",name:"Отбой",tags:[]}
 ];
 function fillExample(){
   const p=P();
-  p.schedule=EXAMPLE.map(w=>({id:uid(),days:[1,2,3,4,5],name:w.name,start:w.start,end:w.end,tag:w.tag}));
+  p.schedule=EXAMPLE.map(w=>({id:uid(),days:[1,2,3,4,5],name:w.name,start:w.start,end:w.end,tags:w.tags.slice()}));
 }
 
-function tagSelectHtml(name,val,allowNone){
-  let h='<select name="'+name+'">';
-  if(allowNone)h+='<option value=""'+(!val?" selected":"")+'>— без метки —</option>';
-  for(const t of TAGS)h+='<option value="'+t+'"'+(val===t?" selected":"")+'>'+t+'</option>';
-  return h+'</select>';
+function tagPicker(name,selected){
+  let h='<div class="pickrow">';
+  for(const t of allTags()){
+    h+='<label class="pick"><input type="checkbox" name="'+name+'" value="'+esc(t)+'"'+(selected&&selected.includes(t)?" checked":"")+'><span>'+esc(t)+'</span></label>';
+  }
+  return h+'</div>';
+}
+function chipsOf(tags){
+  if(!tags||!tags.length)return '<span class="chip">без метки</span>';
+  return tags.map(t=>'<span class="chip tag">'+esc(t)+'</span>').join("");
 }
 
 function render(){
   const app=document.getElementById("app");
+  if(document.hidden)return;
   if(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
+  const y=window.scrollY||0;
   if(!state.current||!state.profiles[state.current]){app.innerHTML=vOnboardName();return;}
   const p=P();
   if(!p.onboarded){app.innerHTML=vOnboardSchedule();return;}
@@ -245,18 +307,24 @@ function render(){
   h+=[vNow,vQueue,vDay,vStats,vSettings][tabs.findIndex(t=>t[0]===ui.tab)]();
   if(ui.flash)h+='<div class="flash">'+esc(ui.flash)+'</div>';
   app.innerHTML=h;
+  window.scrollTo(0,y);
 }
 
 function vOnboardName(){
-  return '<div class="card" style="margin-top:40px"><h2>День сурка</h2>'
-    +'<p class="muted small">Личный трекер расписания, задач и привычек. Данные хранятся только в этом браузере.</p>'
+  return '<div class="card" style="margin-top:24px"><h2>День сурка</h2>'
+    +'<p class="muted small">Личный трекер расписания, задач и привычек. Без регистрации — имя профиля просто подпись, данные остаются в этом браузере.</p>'
+    +'<ol class="steps">'
+    +'<li>Придумай профиль и заполни расписание — можно взять пример и поправить.</li>'
+    +'<li>Добавляй дела в очередь: с меткой места и, если нужно, дедлайном.</li>'
+    +'<li>Вечером отмечай законы, оценивай день — серия дней считается сама.</li>'
+    +'</ol>'
     +'<form data-form="onboard-name"><label>Имя профиля</label>'
-    +'<input name="name" placeholder="Например: Алишер" required maxlength="30">'
+    +'<input name="name" placeholder="Твоё имя" required maxlength="30">'
     +'<div style="margin-top:12px"><button class="primary" type="submit">Начать настройку</button></div></form></div>';
 }
 
 function vOnboardSchedule(){
-  let h='<div class="banner">Настройка: шаг 2 из 2 — расписание. Добавь свои окна или заполни примером и поправь под себя.</div>';
+  let h='<div class="banner">Шаг 2 из 2 — расписание. Нажми «Заполнить примером», получишь готовые будни и поправишь времена под себя. Окна можно менять в любой момент в настройках.</div>';
   h+=vScheduleEditor(true);
   return h;
 }
@@ -264,10 +332,16 @@ function vOnboardSchedule(){
 function vNow(){
   const now=new Date();const w=currentWindow(now);const nx=nextWindowInfo();
   const st=streak();const p=P();
-  let h='<div class="card">';
+  let h='';
+  if(!p.helpSeen){
+    h+='<div class="card" style="border-color:var(--acc2)"><h2 style="margin-top:0">Как пользоваться</h2><ol class="steps">'
+      +HELP.map(t=>'<li>'+t+'</li>').join("")+'</ol>'
+      +'<button class="small" data-act="help-seen">Понятно</button></div>';
+  }
+  h+='<div class="card">';
   if(w){
     h+='<div class="tiny muted">Сейчас</div><div class="big">'+esc(w.name)+'</div>';
-    h+='<div class="row" style="margin-top:4px">'+(w.tag?'<span class="chip tag">'+w.tag+'</span>':'<span class="chip">без метки</span>')
+    h+='<div class="row" style="margin-top:4px">'+chipsOf(w.tags)
       +'<span class="muted small">осталось '+(w.e-toMin(fmtTime(now)))+' мин</span></div>';
     const d=dayRec(todayKey());
     if(!d.windows[w.id])h+='<div style="margin-top:10px"><button class="small" data-act="win-done" data-arg="'+w.id+'">Окно выполнено</button></div>';
@@ -285,20 +359,18 @@ function vNow(){
   }
   h+='</div>';
 
-  const tag=w?w.tag:null;
-  const t=topTaskFor(tag);
+  const t=topTaskFor(w?w.tags:null);
   h+='<div class="card"><h2 style="margin-top:0">Что дальше</h2>';
   if(t){
     h+='<div class="task planned"><div class="t">'+esc(t.text)
-      +'<div class="meta">'+(t.tag?'<span class="chip tag">'+t.tag+'</span>':'')
+      +'<div class="meta">'+chipsOf(t.tags)
       +(t.deadline?'<span class="chip">до '+fmtDate(t.deadline)+'</span>':'')
       +(t.triple?'<span class="chip">тройка</span>':'')+(t.stone?'<span class="chip">камень</span>':'')
       +(t.plannedEvening===todayKey()?'<span class="chip">запланировано вечером</span>':'')+'</div></div>'
       +'<button class="primary" data-act="task-done" data-arg="'+t.id+'">Готово</button></div>';
-  }else if(w&&w.tag&&HINTS[w.tag]){
-    h+='<p class="muted">'+HINTS[w.tag]+'</p>';
   }else{
-    h+='<p class="muted">Очередь пуста</p>';
+    const hint=hintFor(w?w.tags:null);
+    h+='<p class="muted">'+(hint||"Очередь пуста")+'</p>';
   }
   h+='</div>';
 
@@ -315,14 +387,14 @@ function vNow(){
 function vQueue(){
   const f=ui.filter;
   let list=activeTasks();
-  if(f!=="all")list=list.filter(t=>t.tag===f);
+  if(f!=="all")list=list.filter(t=>t.tags&&t.tags.includes(f));
   let h='<div class="chips" style="margin:10px 0"><button data-act="filter" data-arg="all" class="'+(f==="all"?"on":"")+'">Все</button>'
-    +TAGS.map(t=>'<button data-act="filter" data-arg="'+t+'" class="'+(f===t?"on":"")+'">'+t+'</button>').join("")+'</div>';
+    +allTags().map(t=>'<button data-act="filter" data-arg="'+esc(t)+'" class="'+(f===t?"on":"")+'">'+esc(t)+'</button>').join("")+'</div>';
   h+='<div class="card">';
   if(!list.length)h+='<p class="muted">Дел нет. Добавь первое ниже.</p>';
   list.slice(0,50).forEach(t=>{
     h+='<div class="task'+(t.plannedEvening===todayKey()?" planned":"")+'"><div class="t">'+esc(t.text)
-      +'<div class="meta">'+(t.tag?'<span class="chip tag">'+t.tag+'</span>':'')
+      +'<div class="meta">'+chipsOf(t.tags)
       +(t.deadline?'<span class="chip">до '+fmtDate(t.deadline)+'</span>':'')
       +(t.triple?'<span class="chip">тройка/доп</span>':'')
       +(t.stone?'<span class="chip">большой камень</span>':'')
@@ -334,8 +406,9 @@ function vQueue(){
   h+='</div>';
   h+='<div class="card"><h3 style="margin-top:0">Новое дело</h3><form data-form="task-add">'
     +'<label>Что сделать</label><input name="text" required maxlength="120">'
-    +'<div class="split"><div><label>Метка профиля</label>'+tagSelectHtml("tag","за-столом",false)+'</div>'
-    +'<div><label>Дедлайн (необязательно)</label><input type="date" name="deadline"></div></div>'
+    +'<label>Метки — где делается (можно несколько)</label>'+tagPicker("tag",[])
+    +'<label>Своя метка (один раз — потом всегда в списке)</label><input name="newtag" maxlength="30" placeholder="Например: шумное место">'
+    +'<div class="split"><div><label>Дедлайн (необязательно)</label><input type="date" name="deadline"></div></div>'
     +'<div class="row" style="margin-top:8px"><label class="row small" style="gap:4px"><input type="checkbox" name="triple" style="width:auto"> тройка/доп</label>'
     +'<label class="row small" style="gap:4px"><input type="checkbox" name="stone" style="width:auto"> большой камень</label></div>'
     +'<div style="margin-top:10px"><button class="primary" type="submit">Добавить</button></div></form></div>';
@@ -344,7 +417,8 @@ function vQueue(){
 
 function vDay(){
   const tk=todayKey();const d=dayRec(tk);
-  let h='<div class="card"><h2 style="margin-top:0">Чек-лист законов</h2>';
+  let h='<div class="card"><h2 style="margin-top:0">Чек-лист законов</h2>'
+    +'<p class="tiny muted">Отмечай тапом в течение дня. 5 из 6 — день автоматически «по системе».</p>';
   CHECKS.forEach((c,i)=>{
     h+='<div class="check'+(d.check[i]?" on":"")+'" data-act="check" data-arg="'+i+'"><div class="box">'+(d.check[i]?"✓":"")+'</div><div class="lbl">'+c+'</div></div>';
   });
@@ -374,11 +448,11 @@ function vDayClose(){
   h+='<div class="row"><button class="'+(d.rating==="ok"?"primary":"")+'" data-act="rate" data-arg="ok">День по системе</button>'
     +'<button class="'+(d.rating==="fail"?"primary":"")+'" data-act="rate" data-arg="fail">Сорвал</button></div>';
   h+='<div class="tiny muted" style="margin-top:6px">Один срыв делит серию пополам, два подряд — обнуляют.</div>';
-  h+='<hr><h3>3 задачи на завтра</h3>';
+  h+='<hr><h3>3 задачи на завтра</h3><p class="tiny muted">Утром они будут ждать наверху очереди.</p>';
   const plan=d.plan&&d.plan.length?d.plan:[];
   h+='<form data-form="plan3">';
   for(let i=0;i<3;i++)h+='<div style="margin-bottom:6px"><input name="p'+i+'" placeholder="Задача '+(i+1)+'" value="'+esc(plan[i]&&plan[i].text||"")+'" maxlength="120"></div>';
-  h+='<div class="split"><div><label>Метка</label>'+tagSelectHtml("tag",(plan[0]&&plan[0].tag)||"за-столом",false)+'</div></div>';
+  h+='<label>Метка</label>'+tagPicker("tag",plan[0]&&plan[0].tags||["за-столом"]);
   h+='<div style="margin-top:10px"><button class="primary" type="submit">В очередь на завтра</button></div></form>';
   if(plan.length)h+='<div class="tiny muted" style="margin-top:6px">Запланировано на '+fmtDate(tmr)+': '+plan.map(x=>esc(x.text)).join("; ")+'</div>';
   h+='<hr><form data-form="wake" class="row"><label class="grow" style="margin:0">Во сколько встал сегодня</label>'
@@ -412,7 +486,7 @@ function vReview(rev){
     +'<div class="banner tiny" id="wake-hint" style="display:none">Сдвинь подъём на 15 минут раньше.</div>'
     +'<label>Три главных события недели</label><textarea name="events" rows="3" maxlength="400"></textarea>'
     +'<label>Очередь на неделю — по одной задаче на строку</label><textarea name="weekQueue" rows="4" placeholder="Одна строка — одно дело"></textarea>'
-    +'<div class="split" style="margin-top:8px"><div><label>Метка для очереди</label>'+tagSelectHtml("wtag","за-столом",false)+'</div></div>'
+    +'<label>Метка для очереди</label>'+tagPicker("wtag",["за-столом"])
     +'<div class="row" style="margin-top:10px"><button type="button" class="small" data-act="review-queue">Добавить очередь</button>'
     +'<button class="primary" type="submit">Завершить ревью</button></div></form></div>';
   return h;
@@ -463,6 +537,18 @@ function vStats(){
 
 function vSettings(){
   let h=vScheduleEditor(false);
+  h+='<div class="card"><h2 style="margin-top:0">Метки</h2>'
+    +'<p class="tiny muted">Свои метки появляются в списках выбора по алфавиту после стандартных.</p>'
+    +'<div class="chips">';
+  allTags().forEach(t=>{
+    const custom=!DEF_TAGS.includes(t);
+    h+='<span class="chip tag">'+esc(t)+(custom?' <button class="small ghost" data-act="tag-del" data-arg="'+esc(t)+'" style="padding:0 5px;margin-left:4px">×</button>':'')+'</span>';
+  });
+  h+='</div>'
+    +'<form data-form="tag-add" class="row" style="margin-top:10px">'
+    +'<input name="name" placeholder="Новая метка, например: шумное место" required maxlength="30" style="flex:1;min-width:140px">'
+    +'<button type="submit" class="small primary">Добавить</button></form></div>';
+
   h+='<div class="card"><h2 style="margin-top:0">Профили</h2>';
   Object.keys(state.profiles).forEach(n=>{
     h+='<div class="kv"><span>'+(n===state.current?'<b>'+esc(n)+'</b>':esc(n))+'</span>'
@@ -478,7 +564,11 @@ function vSettings(){
     +'<button data-act="export">Экспорт</button>'
     +'<button data-act="import-click">Импорт</button>'
     +'<input type="file" id="import-file" accept=".json,application/json" style="display:none"></div>'
-    +'<p class="tiny muted">Экспорт скачивает JSON со всеми профилями. Импорт заменяет данные в этом браузере — так файл можно передать другу: он импортирует его, удалит чужие дела и создаст свой профиль.</p></div>';
+    +'<p class="tiny muted">Экспорт скачивает JSON со всеми профилями. Импорт заменяет данные в этом браузере — так файл можно передать другу: он импортирует его, удалит чужие дела и создаст свой профиль. Данные хранятся только в этом браузере, никуда не отправляются.</p></div>';
+
+  h+='<details><summary>Как пользоваться</summary><ol class="steps">'
+    +HELP.map(t=>'<li>'+t+'</li>').join("")
+    +'<li>Воскресенье — время недельного ревью: новые тройки, бильярд-условие, очередь на неделю.</li></ol></details>';
   return h;
 }
 
@@ -492,7 +582,7 @@ function vScheduleEditor(onboard){
     h+='<h3>'+DOW_FULL[dow]+'</h3>';
     ws.forEach(w=>{
       h+='<div class="win"><div class="row"><span class="grow">'+esc(w.name)+' <span class="tiny muted">'+w.start+(w.end?"–"+w.end:"")+'</span></span>'
-        +(w.tag?'<span class="chip tag">'+w.tag+'</span>':'')
+        +chipsOf(w.tags)
         +'<button class="small ghost" data-act="win-edit" data-arg="'+w.id+'">Изм</button>'
         +'<button class="small ghost" data-act="win-del" data-arg="'+w.id+'">×</button></div></div>';
     });
@@ -503,7 +593,8 @@ function vScheduleEditor(onboard){
     +[1,2,3,4,5,6,0].map(dow=>'<label class="small" style="display:inline-flex;gap:4px;align-items:center;margin:2px"><input type="checkbox" name="d'+dow+'" style="width:auto" '+(ew&&ew.days.includes(dow)?"checked":"")+'> '+DOW[dow]+'</label>').join("")
     +'</div><div class="split"><div><label>Начало</label><input type="time" name="start" required value="'+esc(ew?ew.start:"")+'"></div>'
     +'<div><label>Конец (можно пусто)</label><input type="time" name="end" value="'+esc(ew?ew.end:"")+'"></div></div>'
-    +'<label>Профиль окна</label>'+tagSelectHtml("tag",ew?ew.tag:"",true)
+    +'<label>Метки окна — что уместно в это время (можно несколько)</label>'+tagPicker("tag",ew?ew.tags:[])
+    +'<label>Своя метка</label><input name="newtag" maxlength="30" placeholder="Например: шумное место">'
     +'<div class="row" style="margin-top:10px">'
     +'<button class="primary" type="submit">'+(ew?"Сохранить":"Добавить окно")+'</button>'
     +(ew?'<button type="button" data-act="win-cancel">Отмена</button>':'')
@@ -521,6 +612,12 @@ function doTaskDone(id){
   const nx=nextWindowInfo();
   ui.flash="Готово."+(nx?" Следующее в "+nx.w.at:"");
   save();render();
+}
+
+function addNewTag(p,fd){
+  const nt=(fd.get("newtag")||"").trim();
+  if(nt&&!p.tags.includes(nt))p.tags.push(nt);
+  return nt;
 }
 
 document.addEventListener("click",function(e){
@@ -560,6 +657,12 @@ document.addEventListener("click",function(e){
     if(state.current===arg)state.current=Object.keys(state.profiles)[0]||null;
     save();render();
   }
+  else if(act==="tag-del"){
+    const p=P();p.tags=p.tags.filter(t=>t!==arg);
+    if(ui.filter===arg)ui.filter="all";
+    save();render();
+  }
+  else if(act==="help-seen"){P().helpSeen=true;save();render();}
   else if(act==="onboard-finish"){P().onboarded=true;ui.tab="now";save();render();}
   else if(act==="export"){
     const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
@@ -573,11 +676,11 @@ document.addEventListener("click",function(e){
   else if(act==="review-queue"){
     const form=el.closest("form");
     const ta=form.querySelector('[name="weekQueue"]');
-    const tag=form.querySelector('[name="wtag"]').value;
+    const tags=[].slice.call(form.querySelectorAll('input[name="wtag"]:checked')).map(i=>i.value);
     const lines=ta.value.split("\n").map(s=>s.trim()).filter(Boolean);
     const p=P();
     lines.forEach(function(line){
-      p.tasks.push({id:uid(),text:line,tag:tag,deadline:null,triple:false,stone:false,added:Date.now(),done:false,plannedEvening:null});
+      p.tasks.push({id:uid(),text:line,tags:tags,deadline:null,triple:false,stone:false,added:Date.now(),done:false,plannedEvening:null});
     });
     ta.value="";
     ui.flash=lines.length?("Добавлено в очередь: "+lines.length):"";
@@ -598,7 +701,7 @@ document.addEventListener("change",function(e){
     const r=new FileReader();
     r.onload=function(){
       try{
-        const data=JSON.parse(r.result);
+        const data=migrate(JSON.parse(r.result));
         if(!data||typeof data!=="object"||!data.profiles||typeof data.profiles!=="object")throw new Error("bad");
         if(!confirm("Импорт заменит все данные в этом браузере. Продолжить?"))return;
         state=data;
@@ -635,9 +738,18 @@ document.addEventListener("submit",function(e){
     ui={tab:"now",filter:"all",flash:"",editWin:null};
     save();render();
   }
+  else if(kind==="tag-add"){
+    const name=(fd.get("name")||"").trim();
+    if(name&&!p.tags.includes(name))p.tags.push(name);
+    save();render();
+  }
   else if(kind==="task-add"){
+    const nt=addNewTag(p,fd);
+    let tags=[].slice.call(fd.getAll("tag"));
+    if(nt&&!tags.includes(nt))tags.push(nt);
+    if(!tags.length)tags=[DEF_TAGS[1]];
     p.tasks.push({
-      id:uid(),text:(fd.get("text")||"").trim(),tag:fd.get("tag")||TAGS[0],
+      id:uid(),text:(fd.get("text")||"").trim(),tags:tags,
       deadline:fd.get("deadline")||null,triple:!!fd.get("triple"),stone:!!fd.get("stone"),
       added:Date.now(),done:false,plannedEvening:null
     });
@@ -647,10 +759,13 @@ document.addEventListener("submit",function(e){
     const days=[];
     for(let i=0;i<7;i++)if(fd.get("d"+i))days.push(i);
     if(!days.length){alert("Выбери хотя бы один день.");return;}
+    const nt=addNewTag(p,fd);
+    let tags=[].slice.call(fd.getAll("tag"));
+    if(nt&&!tags.includes(nt))tags.push(nt);
     const win={
       id:ui.editWin||uid(),
       name:(fd.get("name")||"").trim(),
-      days:days,start:fd.get("start"),end:fd.get("end")||"",tag:fd.get("tag")||null
+      days:days,start:fd.get("start"),end:fd.get("end")||"",tags:tags
     };
     if(ui.editWin){
       const i=p.schedule.findIndex(w=>w.id===ui.editWin);
@@ -663,16 +778,17 @@ document.addEventListener("submit",function(e){
   }
   else if(kind==="plan3"){
     const d=dayRec(todayKey());
-    const tag=fd.get("tag")||TAGS[0];
+    const tags=[].slice.call(fd.getAll("tag"));
+    if(!tags.length)tags=[DEF_TAGS[1]];
     const items=[];
     for(let i=0;i<3;i++){
       const txt=(fd.get("p"+i)||"").trim();
-      if(txt)items.push({text:txt,tag:tag});
+      if(txt)items.push({text:txt,tags:tags.slice()});
     }
     d.plan=items;
     const tmr=dkey(addDays(1));
     items.forEach(function(it){
-      p.tasks.push({id:uid(),text:it.text,tag:it.tag,deadline:null,triple:false,stone:false,
+      p.tasks.push({id:uid(),text:it.text,tags:it.tags,deadline:null,triple:false,stone:false,
         added:Date.now(),done:false,plannedEvening:tmr});
     });
     ui.flash=items.length?("Запланировано на завтра: "+items.length):"";
@@ -701,7 +817,7 @@ document.addEventListener("click",function(e){
   if(hint)hint.style.display=el.value==="yes"&&el.checked?"block":"none";
 });
 
-setInterval(render,30000);
+setInterval(function(){if(!document.hidden)render();},30000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)render();});
 render();
 </script>
