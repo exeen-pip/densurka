@@ -17,8 +17,9 @@ body{background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-syste
 h1{font-size:20px;margin:0;font-weight:600}
 h2{font-size:16px;margin:18px 0 8px;font-weight:600;color:var(--acc)}
 h3{font-size:14px;margin:12px 0 6px;font-weight:600;color:var(--dim)}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;animation:fadein .2s ease}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
 @keyframes fadein{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.swap .card{animation:fadein .18s ease}
 .muted{color:var(--dim)}
 .small{font-size:13px}
 .tiny{font-size:12px}
@@ -117,6 +118,9 @@ const DOW_FULL=["воскресенье","понедельник","вторни�
 
 let ui={tab:"now",filter:"all",flash:"",editWin:null};
 let state=load();
+let persistBroken=false;
+let draftSkip=false;
+let lastTab=null;
 
 function migrate(s){
   if(!s||typeof s!=="object"||!s.profiles)return {current:null,profiles:{}};
@@ -137,8 +141,45 @@ function load(){
   return {current:null,profiles:{}};
 }
 function save(){
-  try{localStorage.setItem(LS,JSON.stringify(state));}
-  catch(e){try{sessionStorage.setItem(LS,JSON.stringify(state));}catch(e2){}}
+  try{localStorage.setItem(LS,JSON.stringify(state));persistBroken=false;}
+  catch(e){
+    persistBroken=true;
+    try{sessionStorage.setItem(LS,JSON.stringify(state));}catch(e2){}
+  }
+}
+
+function captureDrafts(root){
+  if(!root)return null;
+  const out=[];
+  const forms=root.querySelectorAll("form[data-form]");
+  for(const f of forms){
+    const vals=[];
+    const els=f.querySelectorAll("input,textarea,select");
+    for(const el of els){
+      if(el.type==="file"||el.type==="submit")continue;
+      vals.push({name:el.name,type:el.type,value:el.value,checked:el.checked});
+    }
+    out.push({kind:f.getAttribute("data-form"),vals:vals});
+  }
+  return out;
+}
+function restoreDrafts(root,data){
+  if(!data||!data.length)return;
+  const forms=root.querySelectorAll("form[data-form]");
+  for(const f of forms){
+    const kind=f.getAttribute("data-form");
+    const d=data.find(x=>x.kind===kind);
+    if(!d)continue;
+    const els=f.querySelectorAll("input,textarea,select");
+    let i=0;
+    for(const el of els){
+      if(el.type==="file"||el.type==="submit")continue;
+      const v=d.vals[i++];
+      if(!v||v.name!==el.name||v.type!==el.type)continue;
+      if(el.type==="checkbox"||el.type==="radio")el.checked=v.checked;
+      else el.value=v.value;
+    }
+  }
 }
 function P(){return state.profiles[state.current];}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
@@ -290,23 +331,43 @@ function chipsOf(tags){
   return tags.map(t=>'<span class="chip tag">'+esc(t)+'</span>').join("");
 }
 
-function render(){
+function render(keep){
   const app=document.getElementById("app");
   if(document.hidden)return;
   if(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
   const y=window.scrollY||0;
-  if(!state.current||!state.profiles[state.current]){app.innerHTML=vOnboardName();return;}
+  if(!state.current||!state.profiles[state.current]){
+    if(app.dataset.view!=="onboard-name"){app.innerHTML=vOnboardName();app.dataset.view="onboard-name";}
+    return;
+  }
   const p=P();
-  if(!p.onboarded){app.innerHTML=vOnboardSchedule();return;}
+  if(!p.onboarded){
+    if(app.dataset.view!=="onboard-sched"){app.innerHTML=vOnboardSchedule();app.dataset.view="onboard-sched";}
+    return;
+  }
   const tabs=[["now","Сейчас"],["queue","Очередь"],["day","День"],["stats","Статистика"],["settings","Настройки"]];
-  let h='<div class="row"><h1 class="grow">День сурка</h1>'
-    +'<select data-change="profile-switch" style="width:auto;max-width:160px">'
-    +Object.keys(state.profiles).map(n=>'<option value="'+esc(n)+'"'+(n===state.current?" selected":"")+'>'+esc(n)+'</option>').join("")
-    +'</select></div>';
-  h+='<div class="tabs">'+tabs.map(t=>'<button data-act="tab" data-arg="'+t[0]+'" class="'+(ui.tab===t[0]?"on":"")+'">'+t[1]+'</button>').join("")+'</div>';
-  h+=[vNow,vQueue,vDay,vStats,vSettings][tabs.findIndex(t=>t[0]===ui.tab)]();
-  if(ui.flash)h+='<div class="flash">'+esc(ui.flash)+'</div>';
-  app.innerHTML=h;
+  const chromeKey=state.current+":"+persistBroken;
+  if(app.dataset.chrome!==chromeKey||!document.getElementById("view")){
+    const head='<div class="row"><h1 class="grow">День сурка</h1>'
+      +'<select data-change="profile-switch" style="width:auto;max-width:160px">'
+      +Object.keys(state.profiles).map(n=>'<option value="'+esc(n)+'"'+(n===state.current?" selected":"")+'>'+esc(n)+'</option>').join("")
+      +'</select></div>'
+      +'<div class="tabs">'+tabs.map(t=>'<button data-act="tab" data-arg="'+t[0]+'">'+t[1]+'</button>').join("")+'</div>'
+      +(persistBroken?'<div class="banner tiny">Браузер не сохраняет данные (приватный режим?). Открой файл в обычном окне и периодически делай «Экспорт».</div>':'');
+    app.innerHTML=head+'<div id="view"></div>';
+    app.dataset.chrome=chromeKey;
+  }
+  const tabsEl=app.querySelector(".tabs");
+  if(tabsEl)Array.prototype.slice.call(tabsEl.children).forEach((b,i)=>{b.classList.toggle("on",tabs[i][0]===ui.tab);});
+  const view=document.getElementById("view");
+  const skip=draftSkip;draftSkip=false;
+  const drafts=(keep&&!skip)?captureDrafts(view):null;
+  view.className=(lastTab!==ui.tab)?"swap":"";
+  lastTab=ui.tab;
+  let body=[vNow,vQueue,vDay,vStats,vSettings][tabs.findIndex(t=>t[0]===ui.tab)]();
+  if(ui.flash)body+='<div class="flash">'+esc(ui.flash)+'</div>';
+  view.innerHTML=body;
+  if(drafts)restoreDrafts(view,drafts);
   window.scrollTo(0,y);
 }
 
@@ -625,8 +686,8 @@ document.addEventListener("click",function(e){
   if(!el)return;
   const act=el.getAttribute("data-act");
   const arg=el.getAttribute("data-arg");
-  if(act==="tab"){ui.tab=arg;ui.flash="";}
-  else if(act==="filter"){ui.filter=arg;}
+  if(act==="tab"){ui.tab=arg;ui.flash="";render(true);return;}
+  else if(act==="filter"){ui.filter=arg;render(true);return;}
   else if(act==="task-done"){doTaskDone(arg);}
   else if(act==="task-del"){
     const p=P();p.tasks=p.tasks.filter(t=>t.id!==arg);save();render();
@@ -719,6 +780,7 @@ document.addEventListener("submit",function(e){
   const kind=form.getAttribute("data-form");
   if(!kind)return;
   e.preventDefault();
+  draftSkip=true;
   const fd=new FormData(form);
   const p=state.profiles[state.current];
   if(kind==="onboard-name"){
@@ -817,8 +879,8 @@ document.addEventListener("click",function(e){
   if(hint)hint.style.display=el.value==="yes"&&el.checked?"block":"none";
 });
 
-setInterval(function(){if(!document.hidden)render();},30000);
-document.addEventListener("visibilitychange",function(){if(!document.hidden)render();});
+setInterval(function(){if(!document.hidden)render(true);},30000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)render(true);});
 render();
 </script>
 </body>
